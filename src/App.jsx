@@ -1,23 +1,20 @@
-import { useEffect, useState } from 'react'
-import Clock from './components/Clock'
-import CompletedTasks from './components/CompletedTasks'
-import LanguageList from './components/LanguageList'
-import NewTask from './components/NewTask'
-import PendingTasks from './components/PendingTasks'
+import { useEffect } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import { useLocalStorage } from './hooks/useLocalStorage'
+import EditTaskPage from './pages/EditTaskPage'
+import HomePage from './pages/HomePage'
+import LanguagesPage from './pages/LanguagesPage'
+import NewTaskPage from './pages/NewTaskPage'
+import NotFoundPage from './pages/NotFoundPage'
+import TaskDetailPage from './pages/TaskDetailPage'
+import ContactRoutes from './pages/ContactRoutes'
 import './App.css'
 
-const initialTasks = [
-  { id: 1, text: 'Estudiar para el examen', completed: true },
-  { id: 2, text: 'Hacer las compras', completed: false },
-  { id: 3, text: 'Terminar el proyecto', completed: false },
-  { id: 4, text: 'Sacar la basura', completed: false },
-  { id: 5, text: 'Dar de comer a los perros', completed: true },
-]
-
 function App() {
-  const [tasks, setTasks] = useState(initialTasks)
-  const pendingTasks = tasks.filter((task) => !task.completed)
-  const completedTasks = tasks.filter((task) => task.completed)
+  const [pendingTasks, setPendingTasks] = useLocalStorage('pendingTasks', [])
+  const [completedTasks, setCompletedTasks] = useLocalStorage('completedTasks', [])
+  const allTasks = [...pendingTasks, ...completedTasks]
   const pendingTaskCount = pendingTasks.length
 
   useEffect(() => {
@@ -25,55 +22,41 @@ function App() {
   }, [pendingTaskCount])
 
   function addTask(text) {
-    const newTask = {
-      id: Date.now(),
-      text: text,
-      completed: false,
-    }
-
-    const newList = [...tasks, newTask]
-
-    setTasks(newList)
+    setPendingTasks([...pendingTasks, { id: Date.now(), text: text }])
   }
 
-  function DeleteTask(id) {
-    const newList = tasks.filter((task) => {
-      return task.id !== id
-    })
+  function editTask(id, text) {
+    const updateText = (task) => (task.id === id ? { ...task, text } : task)
 
-    setTasks(newList)
-  }
-
-  function toggleTask(id) {
-    setTasks((currentTasks) => {
-      const newList = currentTasks.map((task) => {
-        if (task.id === id) {
-          return { ...task, completed: !task.completed }
-        }
-        return task
-      })
-
-      return newList
-    })
+    setPendingTasks(pendingTasks.map(updateText))
+    setCompletedTasks(completedTasks.map(updateText))
   }
 
   return (
-    <main className="app">
-      <h1>Task List</h1>
-      <Clock />
-      <NewTask onAdd={addTask} />
-      <PendingTasks
-        tasks={pendingTasks}
-        onDelete={DeleteTask}
-        onToggle={toggleTask}
-      />
-      <CompletedTasks
-        tasks={completedTasks}
-        onDelete={DeleteTask}
-        onToggle={toggleTask}
-      />
-      <LanguageList />
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route
+          path="/"
+          element={
+            <HomePage
+              pendingTasks={pendingTasks}
+              completedTasks={completedTasks}
+              setPendingTasks={setPendingTasks}
+              setCompletedTasks={setCompletedTasks}
+            />
+          }
+        />
+        <Route path="/tasks/new" element={<NewTaskPage onAdd={addTask} />} />
+        <Route path="/tasks/:id" element={<TaskDetailPage tasks={allTasks} />} />
+        <Route
+          path="/tasks/:id/edit"
+          element={<EditTaskPage tasks={allTasks} onEdit={editTask} />}
+        />
+        <Route path="/languages" element={<LanguagesPage />} />
+        <Route path="/contacts/*" element={<ContactRoutes />} />
+      </Route>
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   )
 }
 

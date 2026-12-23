@@ -1,33 +1,21 @@
-import { useState } from 'react'
+import { useCounter } from '../hooks/useCounter'
 import Language from './Language'
 
-const initialLanguages = [
-  { id: 1, name: 'JavaScript', likes: 0 },
-  { id: 2, name: 'Python', likes: 0 },
-  { id: 3, name: 'Java', likes: 0 },
-]
-
 function LanguageList() {
-  const [languages, setLanguages] = useState(initialLanguages)
+  const javascript = useCounter()
+  const python = useCounter()
+  const java = useCounter()
 
-  function LikeLanguage(id) {
-    const newLanguages = languages.map((language) => {
-      if (language.id === id) {
-        return { ...language, likes: language.likes + 1 }
-      }
-
-      return language
-    })
-
-    setLanguages(newLanguages)
-  }
+  const languages = [
+    { id: 1, name: 'JavaScript', counter: javascript },
+    { id: 2, name: 'Python', counter: python },
+    { id: 3, name: 'Java', counter: java },
+  ]
 
   function ResetLikes() {
-    const resetLanguages = languages.map((language) => {
-      return { ...language, likes: 0 }
-    })
-
-    setLanguages(resetLanguages)
+    javascript.reset()
+    python.reset()
+    java.reset()
   }
 
   return (
@@ -41,8 +29,8 @@ function LanguageList() {
           <Language
             key={language.id}
             name={language.name}
-            likes={language.likes}
-            onLike={() => LikeLanguage(language.id)}
+            likes={language.counter.count}
+            onLike={language.counter.sum}
           />
         ))}
       </ul>

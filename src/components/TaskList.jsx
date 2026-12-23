@@ -1,14 +1,11 @@
-import { useState } from 'react'
+import { useCounter } from '../hooks/useCounter'
 import Task from './Task'
 
-function TaskList({ tasks, onDelete, onToggle }) {
-  const [clicks, setClicks] = useState(0)
+function TaskList({ tasks, completed, onDelete, onToggle }) {
+  const { count, sum } = useCounter()
 
   function DeleteTask(id) {
-    const newClicks = clicks + 1
-
-    setClicks(newClicks)
-
+    sum()
     console.log('Delete task:', id)
     onDelete(id)
   }
@@ -16,7 +13,7 @@ function TaskList({ tasks, onDelete, onToggle }) {
   if (tasks.length === 0) {
     return (
       <>
-        <p>{clicks} clicks</p>
+        <p>{count} clicks</p>
         <p>Sin tareas</p>
       </>
     )
@@ -24,12 +21,13 @@ function TaskList({ tasks, onDelete, onToggle }) {
 
   return (
     <>
-      <p>{clicks} clicks</p>
+      <p>{count} clicks</p>
       <ul>
         {tasks.map((task) => (
           <Task
             key={task.id}
             task={task}
+            completed={completed}
             onDelete={DeleteTask}
             onToggle={onToggle}
           />

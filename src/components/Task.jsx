@@ -1,18 +1,20 @@
-function Task({ task, onDelete, onToggle }) {
+import { Link } from 'react-router-dom'
+
+function Task({ task, completed, onDelete, onToggle }) {
   return (
     <li>
       <label className="task-label">
         <input
           type="checkbox"
-          checked={task.completed}
+          checked={completed}
           onChange={() => onToggle(task.id)}
         />
         <span
           style={{
-            textDecoration: task.completed ? 'line-through' : 'none',
+            textDecoration: completed ? 'line-through' : 'none',
           }}
         >
-          {task.text}
+          <Link to={`/tasks/${task.id}`}>{task.text}</Link>
         </span>
       </label>
       <button type="button" onClick={() => onDelete(task.id)}>

@@ -4,7 +4,12 @@ function PendingTasks({ tasks, onDelete, onToggle }) {
   return (
     <section>
       <h2>Pendientes</h2>
-      <TaskList tasks={tasks} onDelete={onDelete} onToggle={onToggle} />
+      <TaskList
+        tasks={tasks}
+        completed={false}
+        onDelete={onDelete}
+        onToggle={onToggle}
+      />
     </section>
   )
 }
