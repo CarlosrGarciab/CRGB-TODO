@@ -1,0 +1,42 @@
+{
+  "tasks": [
+    {
+      "text": "Lavar el auto",
+      "priority": "medium",
+      "date": "2026-12-28",
+      "id": 1798462747718,
+      "done": false
+    },
+    {
+      "text": "Pedir la comida",
+      "priority": "high",
+      "date": "2026-12-28",
+      "id": 1798466867575,
+      "done": true
+    },
+    {
+      "text": "Salir a caminar",
+      "priority": "low",
+      "date": "",
+      "id": 1798489261464,
+      "done": false
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Carlos",
+      "email": "carlos@example.com"
+    },
+    {
+      "id": 2,
+      "name": "Sebas",
+      "email": "sebas@example.com"
+    },
+    {
+      "id": 1798468346311,
+      "name": "Juan",
+      "email": "juan@gmail.com"
+    }
+  ]
+}

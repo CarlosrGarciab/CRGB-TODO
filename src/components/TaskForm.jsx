@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import ErrorMessage from './ErrorMessage'
 
 const initialForm = { text: '', priority: 'medium', date: '' }
 
-function TaskForm({ initialText = '', onSave, buttonText = 'Guardar' }) {
-  const [form, setForm] = useState({ ...initialForm, text: initialText })
+function TaskForm({ initialTask, onSave, buttonText = 'Guardar' }) {
+  const [form, setForm] = useState({ ...initialForm, ...initialTask })
   const [error, setError] = useState('')
 
   function handleChange(event) {
@@ -17,13 +18,18 @@ function TaskForm({ initialText = '', onSave, buttonText = 'Guardar' }) {
     event.preventDefault()
 
     const newText = form.text.trim()
+    const today = new Date().toLocaleDateString('en-CA')
+    const dateChanged = form.date !== (initialTask?.date ?? '')
 
     if (!newText) return setError('Campo vacío')
     if (newText.length > 100) return setError('Máximo de 100 caracteres')
+    if (form.date && dateChanged && form.date < today) {
+      return setError('El vencimiento no puede ser anterior a hoy')
+    }
 
     setError('')
-    onSave(newText)
-    if (!initialText) setForm(initialForm)
+    onSave({ text: newText, priority: form.priority, date: form.date })
+    if (!initialTask) setForm(initialForm)
   }
 
   return (
@@ -35,18 +41,16 @@ function TaskForm({ initialText = '', onSave, buttonText = 'Guardar' }) {
         onChange={handleChange}
         placeholder="Escribe una nueva tarea"
       />
-      {error && <p className="error">{error}</p>}
+      <ErrorMessage message={error} />
       <select name="priority" value={form.priority} onChange={handleChange}>
         <option value="low">Baja</option>
         <option value="medium">Media</option>
         <option value="high">Alta</option>
       </select>
-      <input
-        type="date"
-        name="date"
-        value={form.date}
-        onChange={handleChange}
-      />
+      <label className="due-date">
+        Vencimiento (opcional)
+        <input type="date" name="date" value={form.date} onChange={handleChange} />
+      </label>
       <button type="submit">{buttonText}</button>
     </form>
   )

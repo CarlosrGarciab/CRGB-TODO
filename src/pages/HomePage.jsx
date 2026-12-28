@@ -1,34 +1,16 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import CompletedTasks from '../components/CompletedTasks'
+import ErrorMessage from '../components/ErrorMessage'
 import PendingTasks from '../components/PendingTasks'
 
-function HomePage({
-  pendingTasks,
-  completedTasks,
-  setPendingTasks,
-  setCompletedTasks,
-}) {
-  function deletePendingTask(id) {
-    setPendingTasks(pendingTasks.filter((task) => task.id !== id))
-  }
+function HomePage({ tasks, loading, error, onToggle, onDelete }) {
+  const [filter, setFilter] = useState('all')
+  const pendingTasks = tasks.filter((task) => !task.done)
+  const completedTasks = tasks.filter((task) => task.done)
 
-  function deleteCompletedTask(id) {
-    setCompletedTasks(completedTasks.filter((task) => task.id !== id))
-  }
-
-  function completeTask(id) {
-    const task = pendingTasks.find((task) => task.id === id)
-
-    deletePendingTask(id)
-    setCompletedTasks([...completedTasks, task])
-  }
-
-  function reopenTask(id) {
-    const task = completedTasks.find((task) => task.id === id)
-
-    deleteCompletedTask(id)
-    setPendingTasks([...pendingTasks, task])
-  }
+  if (loading) return <p>Cargando...</p>
+  if (error) return <ErrorMessage message={error} />
 
   return (
     <>
@@ -37,16 +19,20 @@ function HomePage({
           Nueva tarea
         </Link>
       </p>
-      <PendingTasks
-        tasks={pendingTasks}
-        onDelete={deletePendingTask}
-        onToggle={completeTask}
-      />
-      <CompletedTasks
-        tasks={completedTasks}
-        onDelete={deleteCompletedTask}
-        onToggle={reopenTask}
-      />
+      <label>
+        Mostrar:{' '}
+        <select value={filter} onChange={(event) => setFilter(event.target.value)}>
+          <option value="all">Todas</option>
+          <option value="pending">Pendientes</option>
+          <option value="completed">Hechas</option>
+        </select>
+      </label>
+      {filter !== 'completed' && (
+        <PendingTasks tasks={pendingTasks} onDelete={onDelete} onToggle={onToggle} />
+      )}
+      {filter !== 'pending' && (
+        <CompletedTasks tasks={completedTasks} onDelete={onDelete} onToggle={onToggle} />
+      )}
     </>
   )
 }

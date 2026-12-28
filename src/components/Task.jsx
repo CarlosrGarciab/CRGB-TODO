@@ -1,6 +1,13 @@
 import { Link } from 'react-router-dom'
+import TaskInfo from './TaskInfo'
 
 function Task({ task, completed, onDelete, onToggle }) {
+  function handleDelete() {
+    if (window.confirm(`¿Seguro que quieres borrar "${task.text}"?`)) {
+      onDelete(task.id)
+    }
+  }
+
   return (
     <li>
       <label className="task-label">
@@ -17,7 +24,8 @@ function Task({ task, completed, onDelete, onToggle }) {
           <Link to={`/tasks/${task.id}`}>{task.text}</Link>
         </span>
       </label>
-      <button type="button" onClick={() => onDelete(task.id)}>
+      <TaskInfo task={task} />
+      <button type="button" onClick={handleDelete}>
         Borrar
       </button>
     </li>

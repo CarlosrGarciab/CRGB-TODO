@@ -10,6 +10,7 @@ function Layout() {
         <NavLink to="/">Inicio</NavLink>
         <NavLink to="/tasks/new">Nueva tarea</NavLink>
         <NavLink to="/languages">Lenguajes</NavLink>
+        <NavLink to="/users">Usuarios</NavLink>
         <NavLink to="/contacts">Contactos</NavLink>
       </nav>
       <Outlet />

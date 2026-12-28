@@ -5,8 +5,8 @@ import TaskForm from '../components/TaskForm'
 function NewTaskPage({ onAdd }) {
   const navigate = useNavigate()
 
-  function handleSave(text) {
-    onAdd(text)
+  function handleSave(task) {
+    onAdd(task)
     navigate('/')
   }
 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import ErrorMessage from '../components/ErrorMessage'
 
 function NewContactPage( {onAdd} ) {
     const [form, setForm] = useState({ name: '', email: '' })
@@ -48,7 +49,7 @@ function NewContactPage( {onAdd} ) {
                 onChange={changeEmail}
             />
             </>
-            {error && <p className="error">{error}</p>}
+            <ErrorMessage message={error} />
             <button type='submit'>Guardar</button>
             <button type="button" onClick={() => navigate('/contacts')}>Volver</button>
         </form>

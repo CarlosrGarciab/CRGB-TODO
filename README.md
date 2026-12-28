@@ -1,16 +1,79 @@
-# React + Vite
+# To-Do
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web para organizar tareas, hecha con React como proyecto de un curso. Las tareas se guardan en un backend de práctica con json-server.
 
-Currently, two official plugins are available:
+## Qué se puede hacer
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Tareas:** crear, ver, editar, completar, reabrir y borrar. Antes de borrar, pide confirmación.
+- **Prioridad y vencimiento:** cada tarea tiene una prioridad (baja, media o alta) y una fecha de vencimiento opcional, que no puede ser anterior a hoy.
 
-## React Compiler
+Los formularios avisan si falta un dato o si no es válido. En las tareas y los usuarios, la app también avisa cuando está cargando o cuando no se pudo conectar con el backend.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the ESLint configuration
+- [React](https://react.dev) y [Vite](https://vite.dev)
+- [React Router](https://reactrouter.com) para las páginas
+- [Axios](https://axios-http.com) para los pedidos al backend
+- [json-server](https://github.com/typicode/json-server) como backend de práctica
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Cómo usarla
+
+Se necesita [Node.js](https://nodejs.org) 22.13 o una versión más nueva.
+
+1. Descargar el proyecto e instalar las dependencias:
+
+   ```bash
+   git clone https://github.com/CarlosrGarciab/CRGB-TODO.git
+   cd CRGB-TODO
+   npm install
+   ```
+
+2. Prender el backend:
+
+   ```bash
+   npx json-server --watch db.json --port 3001
+   ```
+
+3. En otra terminal, dentro de la misma carpeta, prender la app:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Abrir en el navegador la dirección que muestra la terminal, normalmente http://localhost:5173.
+
+Las dos terminales tienen que quedar abiertas mientras se usa la app.
+
+> Si PowerShell bloquea estos comandos en Windows, usar `npm.cmd` y `npx.cmd` en lugar de `npm` y `npx`.
+
+## Páginas
+
+| Dirección | Qué muestra |
+|---|---|
+| `/` | Tareas pendientes y completadas |
+| `/tasks/new` | Formulario para crear una tarea |
+| `/tasks/:id` | Detalle de una tarea |
+| `/tasks/:id/edit` | Formulario para editar una tarea |
+| `/languages` | Lenguajes con likes |
+| `/users` | Lista de usuarios y formulario |
+| `/contacts` | Lista de contactos |
+| `/contacts/new` | Formulario para agregar un contacto |
+| `/contacts/:id` | Detalle de un contacto |
+
+## Carpetas
+
+```
+db.json          Datos del backend: tareas y usuarios
+src/
+  api/           Funciones que hablan con el backend
+  components/    Partes que se reutilizan: formularios, listas, menú
+  data/          Contactos iniciales
+  hooks/         Lógica reutilizable, como useTasks
+  pages/         Una página por cada dirección
+  App.jsx        Las rutas de la app
+```
+
+## Dónde se guardan los datos
+
+- **Tareas y usuarios:** en `db.json`, a través del backend.
+- **Contactos:** en el navegador, con `localStorage`.
